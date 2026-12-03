@@ -131,6 +131,9 @@ ul.pts strong{background:linear-gradient(transparent 58%,var(--hl) 58%);font-wei
 .becker>h3.bkh{margin:0 0 4px;font-size:1rem}
 .becker .pts ul{margin:4px 0 0;padding-left:18px}
 .becker .traps{margin-top:10px}
+.becker.dn{border-left-color:#2f7d5a}.becker.hn{border-left-color:#a36b00}.becker.dn ul,.becker.hn ul{margin:4px 0 0;padding-left:18px}
+.path{border:1px solid var(--rule);border-radius:10px;padding:12px 14px;margin-top:12px;background:var(--sheet2)}.path h3{margin:0 0 8px;font-size:1rem}
+.pstep{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-top:1px dashed var(--rule)}.pstep:first-of-type{border-top:0}.pstep .no{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;border:1px solid var(--rule)}.pstep.done .no{background:var(--tick);color:#fff;border-color:var(--tick)}.pstep.cur{background:var(--pencil-bg);border-radius:6px;padding-left:6px;padding-right:6px}.pstep .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .traps{border:1px solid var(--pencil);background:var(--pencil-bg);border-radius:8px;padding:12px 14px}
 .traps h3{color:var(--pencil);font-size:.95rem;font-family:var(--f-body);text-transform:uppercase;letter-spacing:.06em}
 .traps ul{margin:6px 0 0;padding-left:18px;display:grid;gap:5px}
@@ -176,7 +179,7 @@ label.cb{display:inline-flex;gap:6px;align-items:center;font-size:.92rem}
 </div></header>
 <div class="wrap"><main id="main"><section class="sheet"><p class="muted">Yüklənir…</p></section></main></div>
 
-<script src="data-0.js"></script><script src="data-1.js"></script><script src="data-2.js"></script><script src="data-3.js"></script><script src="data-4.js"></script><script src="hock.js"></script><script src="dumps.js"></script>
+<script src="data-0.js"></script><script src="data-1.js"></script><script src="data-2.js"></script><script src="data-3.js"></script><script src="data-4.js"></script><script src="hock.js"></script><script src="dumps.js"></script><script src="notes.js"></script>
 <script src="lang.js"></script>
 <script src="becker.js"></script>
 <script>
@@ -370,17 +373,34 @@ V.topics=()=>`<section class="sheet"><div class="wp">Gleim 2025 · 14 Study Unit
   ${C.units.map(u=>{const st=statsFor(idsSU(u.su));return `<div class="unit"><button data-act="unit" data-su="${u.su}"><span class="su">SU ${u.su}</span><span><b>${esc(u.tr)}</b><br><span class="small muted">${esc(u.en)} · Domain ${u.d}</span></span><span><span class="small mono">${st.seen}/${st.n}${st.acc!==null?' · '+Math.round(st.acc*100)+'%':''}</span><div class="bar-o" style="margin-top:4px"><div class="bar-i ${barCls(st.acc)}" style="width:${pct(st.seen,st.n)}%"></div></div></span></button></div>`}).join('')}</section>`;
 V.unit=()=>{const u=UNIT[S.unit];return `<section class="sheet"><button class="btn ghost sm" data-act="tab" data-v="topics">← Mövzular</button><div class="wp" style="margin-top:10px">SU ${u.su} · Domain ${u.d}</div><h1>${esc(u.tr)}</h1><p class="muted" style="margin:.2em 0 .8em">${esc(u.en)}</p>
   ${u.subs.map(s=>{const st=statsFor(idsSub(s.code));return `<div class="subrow"><span class="mono">${s.code}</span><button class="chip" data-act="sub" data-c="${s.code}" style="justify-self:start;text-align:left;${meta().read[s.code]?'border-color:var(--tick)':''}">${esc(s.tr)}${meta().read[s.code]?' ✓':''}<br><span class="small muted">${esc(s.en)}</span></button><span class="small mono">${st.seen}/${st.n}${st.acc!==null?' · '+Math.round(st.acc*100)+'%':''}</span></div>`}).join('')}
+  ${pathCard(u)}
   <div class="row" style="margin-top:12px"><button class="btn pri" data-act="start" data-mode="unseen" data-sus="${u.su}" data-title="SU ${u.su}: əsas suallar">Əsas suallar</button><button class="btn" data-act="start" data-mode="wrong" data-sus="${u.su}" data-title="SU ${u.su}: səhvlər">Səhvlər</button><button class="btn" data-act="start" data-mode="unseen" data-src="R" data-n="20" data-sus="${u.su}" data-title="SU ${u.su}: ehtiyat 20">Ehtiyat 20</button></div></section>`};
 /* ---------- explanation language (AZ / TR / EN) ---------- */
 let XL=(()=>{try{return localStorage.getItem(LS+'xl')||'az'}catch(e){return 'az'}})();if(!['az','tr','en'].includes(XL))XL='az';
-const XLT={az:{traps:'⚠ İmtahan tələləri',asks:'İmtahan belə soruşur',terms:'Terminlər · EN ↔ TR',pend:'Bu bölmənin tərcüməsi hələ hazırlanır — azərbaycanca göstərilir.',bk:'📘 Becker: əlavə vacib məqamlar',bkt:'⚠ Becker tələləri'},
- tr:{traps:'⚠ Sınav tuzakları',asks:'Sınav böyle sorar',terms:'Terimler · EN ↔ TR',pend:'Bu bölümün çevirisi henüz hazırlanıyor — Azerbaycanca gösteriliyor.',bk:'📘 Becker: ek önemli noktalar',bkt:'⚠ Becker tuzakları'},
- en:{traps:'⚠ Exam traps',asks:'How the exam asks',terms:'Terms · EN ↔ TR',pend:'Translation of this section is in progress — shown in Azerbaijani.',bk:'📘 Becker: additional key points',bkt:'⚠ Becker traps'}};
+const XLT={az:{traps:'⚠ İmtahan tələləri',asks:'İmtahan belə soruşur',terms:'Terminlər · EN ↔ TR',pend:'Bu bölmənin tərcüməsi hələ hazırlanır — azərbaycanca göstərilir.',bk:'📘 Becker: əlavə vacib məqamlar',bkt:'⚠ Becker tələləri',dn:'📝 Dumps qeydləri — testlərdə yoxlanılan məqamlar',hn:'📝 HOCK qeydləri — mock testlərdə yoxlanılan məqamlar'},
+ tr:{traps:'⚠ Sınav tuzakları',asks:'Sınav böyle sorar',terms:'Terimler · EN ↔ TR',pend:'Bu bölümün çevirisi henüz hazırlanıyor — Azerbaycanca gösteriliyor.',bk:'📘 Becker: ek önemli noktalar',bkt:'⚠ Becker tuzakları',dn:'📝 Dumps notları — testlerde sorulan noktalar',hn:'📝 HOCK notları — deneme sınavlarında sorulan noktalar'},
+ en:{traps:'⚠ Exam traps',asks:'How the exam asks',terms:'Terms · EN ↔ TR',pend:'Translation of this section is in progress — shown in Azerbaijani.',bk:'📘 Becker: additional key points',bkt:'⚠ Becker traps',dn:'📝 Dumps notes — points tested in dump questions',hn:'📝 HOCK notes — points tested in the HOCK mocks'}};
 function xSub(s){if(XL==='az')return {p:s.p,t:s.t,k:s.k||[],q:s.q||[],fb:false};const L=window.CIA_L&&window.CIA_L[XL]&&window.CIA_L[XL].subs[s.code];return L?{p:L.p,t:L.t,k:L.k||[],q:L.q||[],fb:false}:{p:s.p,t:s.t,k:s.k||[],q:s.q||[],fb:true}}
 function xStd(s){if(XL==='az')return {p:s.p,t:s.t,fb:false};const L=window.CIA_L&&window.CIA_L[XL]&&window.CIA_L[XL].stds[s.num];return L?{p:L.p,t:L.t,fb:false}:{p:s.p,t:s.t,fb:true}}
 function renderXL(){const el=document.getElementById('xlseg');if(!el)return;el.innerHTML=`<span class="seg" role="group" aria-label="İzah dili" title="İzah dili / Açıklama dili / Explanation language">${[['az','AZ'],['tr','TR'],['en','EN']].map(([v,l])=>`<button data-act="xl" data-v="${v}" class="${XL===v?'on':''}" aria-pressed="${XL===v}">${l}</button>`).join('')}</span>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-act="xl"]');if(!b)return;XL=b.dataset.v;try{localStorage.setItem(LS+'xl',XL)}catch(er){}render()});
 function xBk(code){const B=window.CIA_B;if(!B)return null;return (B[XL]&&B[XL][code])||(B.az&&B.az[code])||null}
+function xN(code,k){const N=window.CIA_N;if(!N)return null;const a=(N[XL]&&N[XL][code]&&N[XL][code][k])||(N.az&&N.az[code]&&N.az[code][k]);return a&&a.length?a:null}
+function noteBlk(code,k){const a=xN(code,k);if(!a)return '';const T=XLT[XL];return `<div class="becker ${k==='d'?'dn':'hn'}"><h3 class="bkh">${k==='d'?T.dn:T.hn}</h3><ul>${a.map(y=>`<li>${y}</li>`).join('')}</ul></div>`}
+function pathIds(k,su,mode,code){let p=QS.filter(q=>k==='Q'?(q.src==='Q'&&(code?q.qc===code:q.su===su)):k==='H'?(q.src==='H'&&q.hsel&&(code?q.qc===code:q.pu===su)):(q.k==='c'&&q.su===su));
+  if(mode==='unseen')p=p.filter(q=>!rec(q.id)||!rec(q.id)[0]);if(mode==='wrong')p=p.filter(q=>rec(q.id)&&rec(q.id)[0]&&!rec(q.id)[2]);return p.map(q=>q.id)}
+function pathBtn(k,su,code){const n=pathIds(k,su,'all',code).length;return n?`<button class="btn" data-act="pstep" data-k="${k}" data-su="${su}" data-c="${code}" data-mode="unseen">${k==='Q'?'Dumps':'HOCK'} (${n})</button>`:''}
+function pathStart(k,su,mode,code){let ids=pathIds(k,su,mode,code);if(!ids.length){toast(mode==='unseen'?'Bu mərhələdə görülməmiş sual qalmayıb.':'Bu seçimdə sual yoxdur.');return}if(k!=='C')ids=shuffle(ids);
+  const nm={Q:'Dumps',H:'HOCK seçilmiş',C:'Gleim əsas'}[k];S.sess={ids,i:0,title:`${code||'SU '+su} · ${nm}${mode==='wrong'?' · səhvlər':''}`,res:{},unsure:false,picked:null};go('session')}
+function pathCard(u){const subs=u.subs.map(s=>s.code);const rd=subs.filter(c=>meta().read[c]).length;
+  const S2=statsFor(pathIds('C',u.su,'all')),S3=statsFor(pathIds('Q',u.su,'all')),S4=statsFor(pathIds('H',u.su,'all'));
+  const st=[{t:'Bütün unit-i oxu (hər alt-bölmədə Becker, Dumps və HOCK qeydləri daxil)',p:`${rd}/${subs.length} alt-bölmə oxunub`,d:rd===subs.length,a:''},
+   {t:'Gleim əsas sualları — hər alt-bölmədən 5',p:`${S2.seen}/${S2.n}${S2.acc!==null?' · '+Math.round(S2.acc*100)+'%':''}`,d:S2.n>0&&S2.seen>=S2.n,k:'C',w:S2.wrongNow},
+   {t:'Bu mövzunun bütün Dumps sualları',p:`${S3.seen}/${S3.n}${S3.acc!==null?' · '+Math.round(S3.acc*100)+'%':''}`,d:S3.seen>=S3.n,k:'Q',w:S3.wrongNow},
+   {t:'Seçilmiş HOCK sualları — imtahan səviyyəsi',p:`${S4.seen}/${S4.n}${S4.acc!==null?' · '+Math.round(S4.acc*100)+'%':''}`,d:S4.seen>=S4.n,k:'H',w:S4.wrongNow}];
+  const cur=st.findIndex(x=>!x.d);const nx=C.units.find(x=>x.su===u.su+1);
+  return `<div class="path"><h3>🧭 Öyrənmə yolu · SU ${u.su}</h3>${st.map((x,i)=>`<div class="pstep ${x.d?'done':''} ${i===cur?'cur':''}"><span class="no">${x.d?'✓':i+1}</span><div><b>${x.t}</b><br><span class="small muted mono">${x.p}</span></div><div class="acts">${i===0?(cur===0?`<button class="btn sm pri" data-act="sub" data-c="${subs.find(c=>!meta().read[c])}">Oxumağa başla</button>`:''):`${x.d?'':`<button class="btn sm ${i===cur?'pri':''}" data-act="pstep" data-k="${x.k}" data-su="${u.su}" data-mode="unseen">Başla</button>`}${x.w?`<button class="btn sm" data-act="pstep" data-k="${x.k}" data-su="${u.su}" data-mode="wrong">Səhvlər (${x.w})</button>`:''}${x.d?`<button class="btn sm ghost" data-act="pstep" data-k="${x.k}" data-su="${u.su}" data-mode="all">Təkrar</button>`:''}`}</div></div>`).join('')}
+  ${cur===-1?`<div class="row" style="margin-top:8px"><span class="small">✓ SU ${u.su} tamamlandı.</span>${nx?`<button class="btn pri sm" data-act="unit" data-su="${nx.su}">Növbəti unit: SU ${nx.su} →</button>`:'<span class="small">Bütün unit-lər bitdi — indi Dumps bölməsi və HOCK mock-ları ilə işləyin.</span>'}</div>`:''}</div>`}
 function ptsHtml(p){let h='',open=false;for(const x of p){if(x[0]==='§'){if(open){h+='</ul>';open=false}h+=`<h3 class="ph">${x.slice(1)}</h3>`}else{if(!open){h+='<ul class="pts">';open=true}h+=`<li>${x}</li>`}}if(open)h+='</ul>';return h}
 V.sub=()=>{const s=SUB[S.sub];const st=statsFor(idsSub(s.code));const u=UNIT[s.su];const x=xSub(s),T=XLT[XL];
   return `<section class="sheet stack"><div class="row"><button class="btn ghost sm" data-act="unit" data-su="${s.su}">← SU ${s.su}</button></div>
@@ -389,11 +409,12 @@ V.sub=()=>{const s=SUB[S.sub];const st=statsFor(idsSub(s.code));const u=UNIT[s.s
   ${x.k.length?`<div class="keyidea">${x.k.map(y=>`<p>${y}</p>`).join('')}</div>`:''}
   ${ptsHtml(x.p)}
   ${(()=>{const bk=xBk(s.code);return bk?`<div class="becker"><h3 class="bkh">${T.bk}</h3>${ptsHtml(bk.b)}${bk.t.length?`<div class="traps"><h3>${T.bkt}</h3><ul>${bk.t.map(y=>`<li>${y}</li>`).join('')}</ul></div>`:''}</div>`:''})()}
+  ${noteBlk(s.code,'d')}${noteBlk(s.code,'h')}
   ${x.t.length?`<div class="traps"><h3>${T.traps}</h3><ul>${x.t.map(y=>`<li>${y}</li>`).join('')}</ul></div>`:''}
   ${x.q.length?`<div class="asks"><h3>${T.asks}</h3><ul>${x.q.map(y=>`<li>${y}</li>`).join('')}</ul></div>`:''}
   ${s.g.length?`<div><h3 style="margin-bottom:6px">${T.terms}</h3><div class="tbl-wrap"><table><thead><tr><th>English</th><th>Türkçe</th></tr></thead><tbody>${s.g.map(g=>`<tr><td>${esc(g[0])}</td><td>${esc(g[1])}</td></tr>`).join('')}</tbody></table></div></div>`:''}
   <div class="row" style="justify-content:space-between;border-top:1px solid var(--rule);padding-top:12px"><span class="small muted mono">${st.seen}/${st.n} işlənib${st.acc!==null?' · ilk cəhd '+Math.round(st.acc*100)+'%':''}${st.wrongNow?' · '+st.wrongNow+' səhv':''}</span>
-  <div class="row"><button class="btn ${meta().read[s.code]?'':'pri'}" data-act="read" data-c="${s.code}">${meta().read[s.code]?'✓ Oxunub':'Oxudum'}</button><button class="btn pri" data-act="start" data-mode="unseen" data-subs="${s.code}" data-title="${s.code} ${esc(s.tr)}">5 sual</button>${st.wrongNow?`<button class="btn" data-act="start" data-mode="wrong" data-subs="${s.code}" data-title="${s.code}: səhvlər">Səhvlər (${st.wrongNow})</button>`:''}${s.nr?`<button class="btn" data-act="start" data-mode="unseen" data-src="R" data-n="15" data-subs="${s.code}" data-title="${s.code}: ehtiyat">Ehtiyat (${s.nr})</button>`:''}</div></div></section>`};
+  <div class="row"><button class="btn ${meta().read[s.code]?'':'pri'}" data-act="read" data-c="${s.code}">${meta().read[s.code]?'✓ Oxunub':'Oxudum'}</button><button class="btn pri" data-act="start" data-mode="unseen" data-subs="${s.code}" data-title="${s.code} ${esc(s.tr)}">5 sual</button>${pathBtn('Q',s.su,s.code)}${pathBtn('H',s.su,s.code)}${st.wrongNow?`<button class="btn" data-act="start" data-mode="wrong" data-subs="${s.code}" data-title="${s.code}: səhvlər">Səhvlər (${st.wrongNow})</button>`:''}${s.nr?`<button class="btn" data-act="start" data-mode="unseen" data-src="R" data-n="15" data-subs="${s.code}" data-title="${s.code}: ehtiyat">Ehtiyat (${s.nr})</button>`:''}</div></div></section>`};
 
 V.practice=()=>{const live=S.sess&&S.sess.i<S.sess.ids.length;
   return `${live?`<section class="sheet row" style="justify-content:space-between"><span>Açıq sessiya: <b>${esc(S.sess.title)}</b> · ${S.sess.i+1}/${S.sess.ids.length}</span><button class="btn pri" data-act="tab" data-v="session">Sessiyaya qayıt</button></section>`:''}<section class="sheet stack"><div><div class="wp">Sessiya qur</div><h1>Təcrübə</h1></div>
@@ -570,6 +591,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   if(a==='mockstart'){if(S.mock&&!S.mock.submitted&&Object.keys(S.mock.ans).length&&!b.dataset.force){b.dataset.force=1;b.textContent='Yarımçıq sınaq silinəcək. Yenə başla?';return}mockStart();return}
   if(a==='mockresume'){go('mockrun');return}
   if(a==='dqstart'){dqStart();return}
+  if(a==='pstep'){pathStart(b.dataset.k,+b.dataset.su,b.dataset.mode,b.dataset.c&&b.dataset.c!=='undefined'?b.dataset.c:'');return}
   if(a==='hockstart'){const n=+b.dataset.n;if(S.mock&&!S.mock.submitted&&Object.keys(S.mock.ans).length&&!b.dataset.force){b.dataset.force=1;b.textContent='Yarımçıq sınaq silinəcək. Yenə başla?';return}hockStart(n);return}
   if(a==='mnext'){const m=S.mock;if(m.i<m.ids.length-1){m.i++;render();window.scrollTo({top:0})}else if(S.view==='mockrun'){toast('Son sualdasan. Hazırsansa “Təhvil ver” düyməsini bas.')}return}
   if(a==='mprev'){const m=S.mock;if(m.i>0){m.i--;render()}return}
