@@ -1,0 +1,55 @@
+SU 1 · İşletmənin əsasları
+Salam! Bu, CIA Part 2 audio dərslərinin birinci hissəsidir. Mövzumuz: birinci study unit, işletmənin əsasları. Türkcə imtahanda bu mövzu "İşletmenin Temelleri" adı ilə keçir. Rahat olun, qulaq asın, əsas fikirləri tutmağa çalışın. Sonda qısa təkrar edəcəyik.
+
+Birinci alt-bölmə: işletmənin əsasları.
+Daxili auditor niyə biznes proseslərini başa düşməlidir? Cavab sadədir: prosesi anlamadan nə riskləri, nə də nəzarətləri düzgün qiymətləndirmək olar. Auditorun məqsədi rəhbərliyə və idarə heyətinə dəyər qatmaqdır, bunun da yolu prosesi tanımaqdan keçir.
+İmtahanda bəzən sadə maliyyə anlayışları da soruşulur. Məsələn, aktiv nədir? Aktiv, keçmiş hadisə nəticəsində təşkilatın nəzarət etdiyi və gələcəkdə iqtisadi fayda gətirməsi gözlənilən resursdur. Türkcə buna "varlık" deyilir.
+Bir də yadda saxlayın: kiber risk və informasiya texnologiyaları riski yalnız İT auditlərinə aid deyil. Hər tapşırığın planlaşdırılmasında nəzərə alınmalıdır. Məsələn, şirkət başqa şirkəti alıbsa, birləşmədən sonrakı auditdə müştəri məlumatlarının köçürülməsi əsas riskdir: məlumat tam köçürülübmü, dəqiqdirmi, məxfiliyi qorunubmu?
+
+İkinci alt-bölmə: COSO daxili nəzarət çərçivəsi. Bu, imtahanın ən vacib mövzularından biridir.
+COSO-nun beş komponenti var. Birinci: nəzarət mühiti, türkcə "kontrol ortamı". İkinci: risk qiymətləndirməsi, "risk değerlendirmesi". Üçüncü: nəzarət fəaliyyətləri, "kontrol faaliyetleri". Dördüncü: məlumat və kommunikasiya, "bilgi ve iletişim". Beşinci: monitorinq, "izleme faaliyetleri".
+Yadda saxlamaq üçün belə düşünün: əvvəlcə mühit yaranır, sonra risklər qiymətləndirilir, risklərə qarşı nəzarət qurulur, məlumat ötürülür və nəhayət hamısı izlənilir.
+Nəzarət mühiti hamısının təməlidir. O, təşkilatın tonunu müəyyən edir və işçilərin nəzarət şüuruna təsir edir. İngiliscə buna "tone at the top", yəni yuxarıdan verilən ton deyilir. Təşkilat mədəniyyəti işçilərin qaydalara münasibətini formalaşdırır.
+Diqqət, imtahan tələsi: məqsədlərin müəyyən edilməsi COSO-nun komponenti deyil. Bu, daxili nəzarətin ilkin şərtidir. Yəni əvvəlcə məqsəd olmalıdır ki, sonra o məqsədə təhlükə yaradan riskləri qiymətləndirəsən.
+COSO-nun üç məqsəd kateqoriyası var: əməliyyatlar, hesabatlılıq və uyğunluq. İngiliscə: operations, reporting, compliance.
+Daxili nəzarət yalnız ağlabatan təminat verir, mütləq təminat yox. Türkcə: "makul güvence". Səbəbi: insan səhvi, sövdələşmə, yəni bir neçə nəfərin birləşib nəzarəti aşması, rəhbərliyin nəzarəti aşması və xərc-fayda məhdudiyyəti. Nəzarətin xərci onun faydasından çox olmamalıdır.
+İndi nəzarət növləri. Qabaqlayıcı nəzarət, türkcə "önleyici kontrol", səhvin baş verməsinin qarşısını alır. Məsələn: vəzifə bölgüsü və sistemə girişin məhdudlaşdırılması. Aşkarlayıcı nəzarət, "tespit edici kontrol", baş vermiş səhvi tapır. Məsələn: uzlaşdırmalar, istisna hesabatları, qaynar xətt. Düzəldici nəzarət aşkar edilmiş səhvi düzəldir. İstiqamətləndirici nəzarət, "yönlendirici kontrol", istənilən davranışa yönəldir: siyasət, prosedur, təlim, davranış kodeksi.
+İmtahanda tez-tez soruşulur: fırıldağa qarşı ən effektiv qabaqlayıcı nəzarət hansıdır? Cavab: vəzifə bölgüsü və giriş məhdudiyyəti.
+Bir də: təşkilatın yığcam, yəni düz strukturu varsa, nəzarətçi az olur. Belə halda nəzarətlər avtomatlaşdırılmış və aşkarlayıcı nəzarətlərə, eləcə də monitorinqə yönəlməlidir.
+
+Üçüncü alt-bölmə: iş modeli və proseslər.
+Prosesi anlamağın ardıcıllığı belədir: əvvəlcə prosesi müəyyən et, sonra onun məqsədlərini, sonra girdiləri, fəaliyyətləri, çıxışları, riskləri və nəzarətləri.
+Proseslərin bir-birinə ötürüldüyü nöqtələrə, ingiliscə "handoff" nöqtələrinə xüsusi diqqət yetirin. Risk çox vaxt məhz orada yaranır.
+Autsorsinq haqqında vacib qayda: təşkilat işi xarici təminatçıya versə də, məsuliyyət rəhbərlikdə qalır. Türkcə: "dış kaynak kullanımı". Auditor həm təşkilatın öz nəzarətlərini, həm də təminatçıdakı nəzarətləri yoxlayır. Autsorsinq üzrə uyğunluq auditinin əsas məqsədi təminatçının müqavilə və qanunvericilik tələblərinə riayət etməsidir.
+
+Dördüncü alt-bölmə: avtomatlaşdırılmış məlumat emalı.
+Avtomatlaşdırma və ERP sistemləri insan səhvini azaldır və real vaxtda məlumat verir. ERP, yəni Enterprise Resource Planning, türkcə "kurumsal kaynak planlaması".
+İmtahan sualı: auditorun yeni sistemin hazırlanmasında iştirakı hansı mərhələdə ən faydalıdır? Cavab: dizayn və tələblər mərhələsində. Çünki nəzarəti sistemə sonradan əlavə etmək çox bahalıdır.
+Yeni sistemlə köhnə sistemin birləşdirilməsi də daimi risk yaradır: interfeys səhvləri, məlumat uyğunsuzluğu və əl ilə edilən dəyişikliklər.
+
+Beşinci alt-bölmə: biznes riskləri və risk ölçmə. Burada fırıldaq mövzusu çox soruşulur.
+Fırıldaq üçbucağını xatırlayın: təzyiq, imkan və rasionallaşdırma. Türkcə: baskı, fırsat ve gerekçelendirme. Təşkilat bu üçündən ən çox imkana təsir edə bilər. Çünki təzyiq və rasionallaşdırma insanın daxilindədir, imkanı isə nəzarətlərlə azaltmaq olar.
+Fırıldağı hüquqi baxımdan sübut etmək üçün dörd şey lazımdır: qəsd, yəni niyyət; saxta təqdimat; həmin təqdimata güvənmə; və zərər.
+Qırmızı bayraqlar, türkcə "kırmızı bayraklar", haqqında tələ: qırmızı bayrağın olması fırıldaq demək deyil, çünki çoxu başqa səbəblərdən də yarana bilər. Qırmızı bayrağın olmaması da fırıldağın olmadığını sübut etmir.
+Daxili auditor fırıldağı aşkarlamağa zəmanət vermir. Amma onun əlamətlərini tanımaq üçün kifayət qədər biliyə malik olmalıdır.
+Ən təhlükəli fırıldaq imkanı nədir? Rəhbərliyin nəzarətləri aşması. İngiliscə: management override. Heç kəsin sorğulamadığı səlahiyyət böyük riskdir.
+Risk ölçməsində əsas iki ölçü var: ehtimal və təsir. Türkcə: olasılık ve etki. Bəzən üçüncü ölçü də əlavə olunur: sürət, yəni riskin nə qədər tez təsir göstərməsi.
+
+Altıncı alt-bölmə: bazar təsirləri.
+Burada iki model bilin. Birincisi PESTEL: siyasi, iqtisadi, sosial, texnoloji, ekoloji və hüquqi amillər. Bu, xarici mühitin təhlilidir.
+İkincisi Porterin beş qüvvəsi: mövcud rəqiblər arasında rəqabət, yeni rəqiblərin bazara girmə təhlükəsi, əvəzedici məhsulların təhlükəsi, alıcıların danışıq gücü və təchizatçıların danışıq gücü. Bu, sənayenin nə qədər cəlbedici olduğunu göstərir.
+
+Yeddinci alt-bölmə: strateji idarəetmə.
+Porterin üç ümumi strategiyası var. Xərc liderliyi: səmərəlilik və miqyas hesabına ən aşağı xərc. Fərqlənmə: unikal məhsul və yüksək qiymət. Fokus: dar bir bazar seqmentinə yönəlmək.
+Strateji məqsədlə əməliyyat məqsədini qarışdırmayın. Strateji məqsəd uzunmüddətlidir və bütün təşkilata aiddir, məsələn bazar payını artırmaq. Əməliyyat məqsədi isə qısamüddətli və konkretdir.
+Strategiya yuxarıdan aşağıya ötürülür: təşkilatın strategiyası hər bölmə üçün konkret, ölçülə bilən hədəflərə çevrilir.
+
+İndi qısa təkrar.
+Bir: COSO-nun beş komponenti — nəzarət mühiti, risk qiymətləndirməsi, nəzarət fəaliyyətləri, məlumat və kommunikasiya, monitorinq. Məqsədlərin müəyyən edilməsi komponent deyil, ilkin şərtdir.
+İki: daxili nəzarət yalnız ağlabatan təminat verir.
+Üç: fırıldağa qarşı ən güclü qabaqlayıcı nəzarət vəzifə bölgüsüdür. Təşkilat fırıldaq üçbucağında ən çox imkana təsir edə bilər.
+Dörd: autsorsinqdə məsuliyyət rəhbərlikdə qalır.
+Beş: auditorun sistem hazırlanmasında iştirakı ən çox dizayn mərhələsində faydalıdır.
+Altı: qırmızı bayraq fırıldağın sübutu deyil.
+
+Birinci unit bitdi. İndi tətbiqə keçin, Gleim əsas suallarını, sonra Dumps və HOCK suallarını işləyin. Uğurlar!

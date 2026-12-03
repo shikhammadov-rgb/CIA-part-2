@@ -302,7 +302,7 @@ function weakSubs(k=3){return Object.values(SUB).map(s=>({s,st:statsFor([...idsS
 const barCls=a=>a===null?'':(a>=.8?'good':a>=.65?'mid':'bad');
 
 /* ---------- state & routing ---------- */
-const TABS=[['topics','Mövzular'],['practice','Təcrübə'],['mock','Sınaq'],['dumps','Dumps'],['errors','Səhvlər'],['stds','Standartlar'],['gloss','Lüğət'],['stats','Statistika']];
+const TABS=[['topics','Mövzular'],['practice','Təcrübə'],['mock','Sınaq'],['dumps','Dumps'],['listen','🎧 Dinlə'],['errors','Səhvlər'],['stds','Standartlar'],['gloss','Lüğət'],['stats','Statistika']];
 const S={view:'topics',unit:null,sub:null,sess:null,mock:null,gq:'',errSel:null};
 function go(v,extra){Object.assign(S,{view:v},extra||{});try{localStorage.setItem(LS+'view',v)}catch(e){}render();window.scrollTo({top:0})}
 function renderTabs(){const t=document.getElementById('tabs');const active=(S.view==='session'?'practice':S.view==='sub'||S.view==='unit'?'topics':S.view==='mockrun'||S.view==='mockres'?'mock':S.view);
@@ -473,6 +473,27 @@ function qBlock(q,{picked,reveal,yours}){const tag=q.src==='Q'?`Dumps #${q.qn} �
    const wrongBox=(focus!==null&&focus!==q.a)?`<div class="whybox"><div class="elab">Niyə ${'ABCD'[focus]} səhvdir</div>${why(focus)}</div>`:'';
    return opts+`<p class="small muted" style="margin:8px 0 0">Digər variantlara toxun — hər birinin niyə düz və ya səhv olduğunu gör. Statistikaya yalnız ilk cavabın yazılır.</p>`+wrongBox+`<div class="expl" style="margin-top:10px"><div class="elab">${focus===q.a?'Düzgün cavab '+'ABCD'[q.a]+' — izah':'Düzgün cavab: '+'ABCD'[q.a]} · ${q.el==='az'?'AZ':'EN'}</div>${yours!==undefined?`<div class="small" style="margin-bottom:6px">Sənin cavabın: <b>${yours===null?'—':'ABCD'[yours]}</b> · Düzgün: <b>${'ABCD'[q.a]}</b></div>`:''}<span lang="${q.el==='az'?'az':'en'}">${esc(q.e)}</span>${q.note?`\n\n<span class="small muted">${esc(q.note)}</span>`:''}</div>`})()}`}
 
+/* ---------- audio ---------- */
+const ABASE=/github\.io$/.test(location.hostname)||location.hostname==='localhost'?'audio/':'https://shikhammadov-rgb.github.io/CIA-part-2/audio/';
+let AIDX=null,ACUR=null;
+function aLoad(){if(AIDX)return;AIDX=[];fetch(ABASE+'index.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).then(j=>{AIDX=j;if(S.view==='listen')render()}).catch(()=>{AIDX=[];if(S.view==='listen')render()})}
+function aPos(id){try{return +localStorage.getItem(LS+'apos_'+id)||0}catch(e){return 0}}
+function aBar(){let el=document.getElementById('abar');if(el)return el;el=document.createElement('div');el.id='abar';el.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--sheet,#fff);border-top:1px solid var(--rule);padding:8px 12px;display:none;box-shadow:0 -2px 10px rgba(0,0,0,.08)';
+  el.innerHTML='<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:900px;margin:0 auto"><b id="atitle" class="small" style="flex:1 1 160px"></b><select id="arate" aria-label="Sürət">'+[0.8,1,1.15,1.25,1.5,1.75,2].map(v=>`<option value="${v}">${v}x</option>`).join('')+'</select><button class="btn sm ghost" id="aclose">✕</button><audio id="aud" controls preload="metadata" style="width:100%"></audio></div>';
+  document.body.appendChild(el);const a=el.querySelector('#aud'),r=el.querySelector('#arate');let sv=1;try{sv=+localStorage.getItem(LS+'arate')||1}catch(e){}r.value=String(sv);
+  r.onchange=()=>{a.playbackRate=+r.value;try{localStorage.setItem(LS+'arate',r.value)}catch(e){}};
+  a.addEventListener('loadedmetadata',()=>{a.playbackRate=+r.value;const p=aPos(ACUR);if(p&&p<a.duration-5)a.currentTime=p});
+  let last=0;a.addEventListener('timeupdate',()=>{const n=Date.now();if(n-last<4000)return;last=n;try{localStorage.setItem(LS+'apos_'+ACUR,Math.floor(a.currentTime))}catch(e){}});
+  a.addEventListener('ended',()=>{try{localStorage.setItem(LS+'apos_'+ACUR,0);localStorage.setItem(LS+'adone_'+ACUR,1)}catch(e){}const i=AIDX.findIndex(x=>x.id===ACUR);if(S.view==='listen')render();if(AIDX[i+1])aPlay(AIDX[i+1].id)});
+  el.querySelector('#aclose').onclick=()=>{a.pause();el.style.display='none';document.body.style.paddingBottom=''};return el}
+function aPlay(id){const it=(AIDX||[]).find(x=>x.id===id);if(!it)return;const el=aBar(),a=el.querySelector('#aud');ACUR=id;el.style.display='block';document.body.style.paddingBottom='120px';el.querySelector('#atitle').textContent=it.title;
+  a.src=ABASE+it.file+'?v='+it.h;a.play().catch(()=>{});
+  if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:it.title,artist:'CIA Part 2 · audio dərs',album:'CIA Part 2'})}catch(e){}}}
+V.listen=()=>{aLoad();const L=AIDX||[];const done=id=>{try{return localStorage.getItem(LS+'adone_'+id)==='1'}catch(e){return false}};
+  return `<section class="sheet stack"><div><div class="wp">Audio dərslər · Azərbaycanca</div><h1>🎧 Dinlə</h1></div>
+  <ul class="pts"><li>İdman edərkən və ya yolda dinləmək üçün: hər unit üzrə müəllim danışığı formatında dərs (Gleim + Becker + Dumps/HOCK qeydləri, terminlərin EN/TR adları ilə).</li><li>Səs başqa bölməyə keçəndə də davam edir; qaldığınız yer yadda saxlanılır; sürəti dəyişə bilərsiniz. Bitəndə növbəti unit avtomatik başlayır.</li><li>İnternetsiz dinləmək üçün ⬇ ilə MP3-ü telefona yükləyin.</li></ul>
+  ${AIDX===null||(!L.length&&!AIDX.length&&AIDX!==null&&false)?'<p class="muted">Yüklənir…</p>':L.length?L.map(x=>{const p=aPos(x.id);return `<div class="subrow"><span class="mono">${done(x.id)?'✓':'▶'}</span><button class="chip" data-act="aplay" data-id="${x.id}" style="justify-self:start;text-align:left">${esc(x.title)}<br><span class="small muted">~${Math.max(1,Math.round(x.words/130))} dəq${p?' · qaldığınız yer '+Math.floor(p/60)+':'+String(p%60).padStart(2,'0'):''}</span></button><a class="btn sm ghost" href="${ABASE+x.file}" download target="_blank" rel="noopener">⬇</a></div>`}).join(''):'<p class="muted">Audio fayllar hələ hazırlanır. Bir neçə dəqiqədən sonra yenidən baxın.</p>'}
+  </section>`};
 /* ---------- dumps ---------- */
 const DQST={v:'yoxlanılıb',s:'mənbə cavabı',z:'mənbələr ziddiyyətli',c:'Claude həll edib',k:'Claude düzəldib'};
 let DQF=(()=>{try{return JSON.parse(localStorage.getItem(LS+'dqf'))||null}catch(e){return null}})()||{d:['A','B','C','?'],st:['v','s','z','c','k'],mode:'unseen',n:20};
@@ -591,6 +612,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   if(a==='mockstart'){if(S.mock&&!S.mock.submitted&&Object.keys(S.mock.ans).length&&!b.dataset.force){b.dataset.force=1;b.textContent='Yarımçıq sınaq silinəcək. Yenə başla?';return}mockStart();return}
   if(a==='mockresume'){go('mockrun');return}
   if(a==='dqstart'){dqStart();return}
+  if(a==='aplay'){aPlay(b.dataset.id);return}
   if(a==='pstep'){pathStart(b.dataset.k,+b.dataset.su,b.dataset.mode,b.dataset.c&&b.dataset.c!=='undefined'?b.dataset.c:'');return}
   if(a==='hockstart'){const n=+b.dataset.n;if(S.mock&&!S.mock.submitted&&Object.keys(S.mock.ans).length&&!b.dataset.force){b.dataset.force=1;b.textContent='Yarımçıq sınaq silinəcək. Yenə başla?';return}hockStart(n);return}
   if(a==='mnext'){const m=S.mock;if(m.i<m.ids.length-1){m.i++;render();window.scrollTo({top:0})}else if(S.view==='mockrun'){toast('Son sualdasan. Hazırsansa “Təhvil ver” düyməsini bas.')}return}
