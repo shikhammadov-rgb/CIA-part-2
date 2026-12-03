@@ -217,13 +217,15 @@ const Store={db:null,docs:{},dirty:new Set(),timer:null,busy:false,
   blank(k){return k==='meta'?{v:1,read:{},days:{},mocks:[],diagAns:{}}:{v:1,r:{}}},
   loadLocal(){KEYS.forEach(k=>{let o=null;try{o=JSON.parse(localStorage.getItem(lk(k))||'null')}catch(e){}this.docs[k]=o||this.blank(k)})},
   saveLocal(k){try{localStorage.setItem(lk(k),JSON.stringify(this.docs[k]))}catch(e){}},
-  merge(k,remote){const L=this.docs[k];let changedLocal=false;
+  merge(k,remote){const L=this.docs[k];let changedLocal=false;const lg=L.g||0,rg=(remote&&remote.g)||0;
+    if(rg>lg){this.docs[k]=Object.assign(this.blank(k),remote);return false}
+    if(lg>rg)return true;
     if(k==='meta'){const R=Object.assign(this.blank('meta'),remote);
       ['read','days','diagAns'].forEach(f=>{R[f]=R[f]||{};for(const x in L[f]||{}){if(!(x in R[f])){R[f][x]=L[f][x];changedLocal=true}}});
       const ts=new Set((R.mocks||[]).map(m=>m.ts));(L.mocks||[]).forEach(m=>{if(!ts.has(m.ts)){R.mocks.push(m);changedLocal=true}});
       R.mocks.sort((a,b)=>a.ts-b.ts); if(L.seeded&&!R.seeded){R.seeded=1;changedLocal=true}
       this.docs[k]=R;}
-    else{const R={v:1,r:Object.assign({},remote.r||{})};
+    else{const R={v:1,g:L.g||0,r:Object.assign({},remote.r||{})};
       for(const id in L.r){const a=L.r[id],b=R.r[id];if(!b||a[0]>b[0]||(a[0]===b[0]&&(a[6]||0)>(b[6]||0))){R.r[id]=a;changedLocal=true}}
       this.docs[k]=R;}
     return changedLocal},
@@ -305,7 +307,7 @@ const barCls=a=>a===null?'':(a>=.8?'good':a>=.65?'mid':'bad');
 const TABS=[['topics','Mövzular'],['practice','Təcrübə'],['mock','Sınaq'],['dumps','Dumps'],['listen','🎧 Dinlə'],['errors','Səhvlər'],['stds','Standartlar'],['gloss','Lüğət'],['stats','Statistika']];
 const S={view:'topics',unit:null,sub:null,sess:null,mock:null,gq:'',errSel:null};
 function go(v,extra){Object.assign(S,{view:v},extra||{});try{localStorage.setItem(LS+'view',v)}catch(e){}render();window.scrollTo({top:0})}
-function renderTabs(){const t=document.getElementById('tabs');const active=(S.view==='session'?'practice':S.view==='sub'||S.view==='unit'?'topics':S.view==='mockrun'||S.view==='mockres'?'mock':S.view);
+function renderTabs(){const t=document.getElementById('tabs');const active=(S.view==='session'?'practice':S.view==='sub'||S.view==='unit'||S.view==='uread'?'topics':S.view==='mockrun'||S.view==='mockres'?'mock':S.view);
   t.innerHTML=TABS.map(([k,l])=>`<button data-act="tab" data-v="${k}" ${k===active?'aria-current="page"':''}>${l}</button>`).join('')}
 let toastT;function toast(m){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--paper);padding:8px 14px;border-radius:8px;font-size:.9rem;z-index:20;max-width:90vw';document.body.appendChild(el)}el.textContent=m;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,2600)}
 
@@ -373,6 +375,7 @@ V.topics=()=>`<section class="sheet"><div class="wp">Gleim 2025 · 14 Study Unit
   ${C.units.map(u=>{const st=statsFor(idsSU(u.su));return `<div class="unit"><button data-act="unit" data-su="${u.su}"><span class="su">SU ${u.su}</span><span><b>${esc(u.tr)}</b><br><span class="small muted">${esc(u.en)} · Domain ${u.d}</span></span><span><span class="small mono">${st.seen}/${st.n}${st.acc!==null?' · '+Math.round(st.acc*100)+'%':''}</span><div class="bar-o" style="margin-top:4px"><div class="bar-i ${barCls(st.acc)}" style="width:${pct(st.seen,st.n)}%"></div></div></span></button></div>`}).join('')}</section>`;
 V.unit=()=>{const u=UNIT[S.unit];return `<section class="sheet"><button class="btn ghost sm" data-act="tab" data-v="topics">← Mövzular</button><div class="wp" style="margin-top:10px">SU ${u.su} · Domain ${u.d}</div><h1>${esc(u.tr)}</h1><p class="muted" style="margin:.2em 0 .8em">${esc(u.en)}</p>
   ${u.subs.map(s=>{const st=statsFor(idsSub(s.code));return `<div class="subrow"><span class="mono">${s.code}</span><button class="chip" data-act="sub" data-c="${s.code}" style="justify-self:start;text-align:left;${meta().read[s.code]?'border-color:var(--tick)':''}">${esc(s.tr)}${meta().read[s.code]?' ✓':''}<br><span class="small muted">${esc(s.en)}</span></button><span class="small mono">${st.seen}/${st.n}${st.acc!==null?' · '+Math.round(st.acc*100)+'%':''}</span></div>`}).join('')}
+  <div class="row" style="margin-top:12px"><button class="btn pri" data-act="uread" data-su="${u.su}">📖 Bütün unit-i bir səhifədə oxu</button><button class="btn" data-act="uall" data-su="${u.su}">▶ Bütün testlər bir sessiyada (${uallIds(u.su,'unseen').length})</button></div>
   ${pathCard(u)}
   <div class="row" style="margin-top:12px"><button class="btn pri" data-act="start" data-mode="unseen" data-sus="${u.su}" data-title="SU ${u.su}: əsas suallar">Əsas suallar</button><button class="btn" data-act="start" data-mode="wrong" data-sus="${u.su}" data-title="SU ${u.su}: səhvlər">Səhvlər</button><button class="btn" data-act="start" data-mode="unseen" data-src="R" data-n="20" data-sus="${u.su}" data-title="SU ${u.su}: ehtiyat 20">Ehtiyat 20</button></div></section>`};
 /* ---------- explanation language (AZ / TR / EN) ---------- */
@@ -473,6 +476,21 @@ function qBlock(q,{picked,reveal,yours}){const tag=q.src==='Q'?`Dumps #${q.qn} �
    const wrongBox=(focus!==null&&focus!==q.a)?`<div class="whybox"><div class="elab">Niyə ${'ABCD'[focus]} səhvdir</div>${why(focus)}</div>`:'';
    return opts+`<p class="small muted" style="margin:8px 0 0">Digər variantlara toxun — hər birinin niyə düz və ya səhv olduğunu gör. Statistikaya yalnız ilk cavabın yazılır.</p>`+wrongBox+`<div class="expl" style="margin-top:10px"><div class="elab">${focus===q.a?'Düzgün cavab '+'ABCD'[q.a]+' — izah':'Düzgün cavab: '+'ABCD'[q.a]} · ${q.el==='az'?'AZ':'EN'}</div>${yours!==undefined?`<div class="small" style="margin-bottom:6px">Sənin cavabın: <b>${yours===null?'—':'ABCD'[yours]}</b> · Düzgün: <b>${'ABCD'[q.a]}</b></div>`:''}<span lang="${q.el==='az'?'az':'en'}">${esc(q.e)}</span>${q.note?`\n\n<span class="small muted">${esc(q.note)}</span>`:''}</div>`})()}`}
 
+/* ---------- reset + whole-unit flow ---------- */
+function resetSec(){return `<section class="sheet stack"><div class="wp">Yenidən başla</div><p class="small muted" style="margin:0">Bütün göstəricilər sıfırlanır: işlənmiş suallar, səhvlər, “oxunub” işarələri, sınaq nəticələri. Google ilə daxil olmusunuzsa, bütün cihazlarda sıfırlanır.</p><div class="row"><button class="btn" data-act="resetall">Bütün göstəriciləri sıfırla</button></div></section>`}
+function resetAll(){if(!confirm('Bütün göstəricilər (suallar, səhvlər, oxunub işarələri, sınaqlar) sıfırlansın? Bunu geri qaytarmaq olmaz.'))return;const g=Date.now();
+  KEYS.forEach(k=>{Store.docs[k]=Store.blank(k);Store.docs[k].g=g;Store.touch(k)});if(S.sess)S.sess=null;toast('Göstəricilər sıfırlandı. Uğurlar!');go('topics')}
+function uallIds(su,mode){const u=UNIT[su];const ok=q=>mode!=='unseen'||!rec(q.id)||!rec(q.id)[0];let ids=[];
+  u.subs.forEach(s=>{ids=ids.concat(QS.filter(q=>q.k==='c'&&q.sc===s.code&&ok(q)).map(q=>q.id))});
+  ids=ids.concat(shuffle(QS.filter(q=>q.src==='Q'&&q.su===su&&ok(q)).map(q=>q.id)));
+  ids=ids.concat(shuffle(QS.filter(q=>q.src==='H'&&q.hsel&&q.pu===su&&ok(q)).map(q=>q.id)));return ids}
+function uallStart(su){const ids=uallIds(su,'unseen');if(!ids.length){toast('Bu unit-in bütün sualları işlənib. Səhvləri “Səhvlər” bölməsindən təkrarlayın.');return}
+  S.sess={ids,i:0,title:`SU ${su} · tam keçid (Gleim → Dumps → HOCK)`,res:{},unsure:false,picked:null};go('session')}
+V.uread=()=>{const u=UNIT[S.unit];const keep=S.sub;let body=u.subs.map(s=>{S.sub=s.code;return V.sub().replace(/^<section class="sheet stack"><div class="row"><button class="btn ghost sm" data-act="unit"[^]*?<\/div>/,'<section class="sheet stack">')}).join('');S.sub=keep;
+  const n=uallIds(u.su,'all').length,left=uallIds(u.su,'unseen').length;
+  return `<section class="sheet"><button class="btn ghost sm" data-act="unit" data-su="${u.su}">← SU ${u.su}</button><div class="wp" style="margin-top:10px">Bütün unit bir səhifədə</div><h1>SU ${u.su}: ${esc(u.tr)}</h1><p class="muted" style="margin:.2em 0 0">${u.subs.map(s=>s.code).join(' · ')} — əvvəl hamısını oxuyun, sonra aşağıdakı düymə ilə testlərə keçin.</p></section>${body}
+  <section class="sheet stack"><div class="wp">Testlər</div><p style="margin:0">Bir sessiyada: hər alt-bölmədən 5 Gleim sualı → bu mövzunun bütün Dumps sualları → seçilmiş HOCK sualları. Cəmi <b>${n}</b> sual${left<n?`, qalıb <b>${left}</b>`:''}. Sessiyanı yarımçıq saxlayıb sonra davam edə bilərsiniz.</p>
+  <div class="row"><button class="btn pri" data-act="uall" data-su="${u.su}" data-mark="1">Hamısını oxudum — testlərə başla</button></div></section>`};
 /* ---------- audio ---------- */
 const ABASE=/github\.io$/.test(location.hostname)||location.hostname==='localhost'?'audio/':'https://shikhammadov-rgb.github.io/CIA-part-2/audio/';
 let AIDX=null,ACUR=null;
@@ -613,6 +631,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   if(a==='mockresume'){go('mockrun');return}
   if(a==='dqstart'){dqStart();return}
   if(a==='aplay'){aPlay(b.dataset.id);return}
+  if(a==='resetall'){resetAll();return}
+  if(a==='uread'){go('uread',{unit:+b.dataset.su});return}
+  if(a==='uall'){const su=+b.dataset.su;if(b.dataset.mark){UNIT[su].subs.forEach(s=>{if(!meta().read[s.code])meta().read[s.code]=TODAY});Store.touch('meta')}uallStart(su);return}
   if(a==='pstep'){pathStart(b.dataset.k,+b.dataset.su,b.dataset.mode,b.dataset.c&&b.dataset.c!=='undefined'?b.dataset.c:'');return}
   if(a==='hockstart'){const n=+b.dataset.n;if(S.mock&&!S.mock.submitted&&Object.keys(S.mock.ans).length&&!b.dataset.force){b.dataset.force=1;b.textContent='Yarımçıq sınaq silinəcək. Yenə başla?';return}hockStart(n);return}
   if(a==='mnext'){const m=S.mock;if(m.i<m.ids.length-1){m.i++;render();window.scrollTo({top:0})}else if(S.view==='mockrun'){toast('Son sualdasan. Hazırsansa “Təhvil ver” düyməsini bas.')}return}
@@ -635,7 +656,7 @@ function exportDocs(){const o={app:'cia-p2',v:1,ts:Date.now(),docs:{}};KEYS.forE
 function importDocs(o){if(typeof o==='string')o=JSON.parse(o);const docs=o&&o.docs?o.docs:o;let n=0;
   KEYS.forEach(k=>{if(docs&&docs[k]){Store.merge(k,docs[k]);Store.saveLocal(k);Store.touch(k);n++}});return n}
 const _stats=V.stats;
-V.stats=()=>_stats()+`<section class="sheet stack"><div class="wp">Proqresin ehtiyat nüsxəsi</div>
+V.stats=()=>_stats()+resetSec()+`<section class="sheet stack"><div class="wp">Proqresin ehtiyat nüsxəsi</div>
   <p class="small muted" style="margin:0">Proqresi başqa cihaza və ya səhifənin başqa nüsxəsinə köçürmək üçün: burada <b>kodu kopyala</b> (və ya faylı yüklə), o biri tərəfdə həmin kodu aşağıdakı xanaya yapışdırıb <b>Bərpa et</b>-ə bas. Mövcud nəticələr silinmir, birləşdirilir.</p>
   <div class="row"><button class="btn pri" data-act="bkcopy">Kodu kopyala</button>${window.claude?'':'<button class="btn" data-act="bkfile">Fayl kimi yüklə</button>'}<label class="btn" style="cursor:pointer">Fayldan bərpa<input type="file" id="bkin" accept=".json,application/json,text/plain" hidden></label></div>
   <textarea id="bktxt" rows="4" style="width:100%;font-family:var(--f-mono);font-size:.75rem;border:1px solid var(--rule);border-radius:6px;padding:8px;background:var(--sheet2);color:var(--ink)" placeholder="Kodu bura yapışdır…"></textarea>
